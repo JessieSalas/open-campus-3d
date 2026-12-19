@@ -2,6 +2,8 @@
 
 At Sather Gate, the test is to move sideways. If the bronze is photographed against a tree and pasted onto a rectangle, the tree slides with the gate. The model instead puts the openings on the gate and lets a separate surface behind them determine what the moving camera sees. The three screens have 714 modeled openings. This count describes the model. It is not an inventory of the real gate.
 
+To count them independently, run `python verify_gate.py path/to/Berkeley.glb` from the repository root with the build dependencies installed. The [checker](../verify_gate.py) joins the front and back at matching 3D positions, selects the bronze edge faces, checks edge pairing and vertex neighborhoods, then counts handles on each connected shell. The three thin screens have 146, 422 and 146 handles. This topological check does not test self-intersection or correspondence to the actual monument.
+
 ## From a site to a world
 
 1. **Scale and layout.** Register architectural measurements, aerial imagery and airborne laser returns. Fit terrain, rooflines, building envelopes and vegetation where supported. Use additional modeled detail around the intended walks. The [Berkeley](../edition/Models/Berkeley-notes.md), [UCLA](../edition/Models/UCLA-notes.md) and [Stanford](../edition/Models/Stanford-notes.md) notes document differences in evidence and modeling assumptions.
@@ -44,3 +46,4 @@ The revision gained 54,935 hits and lost 19,511, a net 35,424 or **0.568 percent
 ## Release checks
 
 The desktop player was exercised on macOS in offline Chromium across all 19 walks, with movement and depth occlusion checks for all nine robot and campus pairings. The workbench passed its local export checks. Each of the three robot models passed the glTF validator without warnings or errors. The campus GLBs preserve the exported mesh and camera data. Files can be large. Browser memory and GPU limits vary. Windows and Linux playback have not been tested for this release.
+
