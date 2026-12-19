@@ -1,0 +1,361 @@
+{
+  "method": "Rigid display measurements, metric scene. Local geometric areas use the indexed triangle soup. No hardware measurements.",
+  "engine": "2.24.0",
+  "models": {
+    "g1": {
+      "file": "Unitree-G1.glb",
+      "sha256": "af936209c6b4ace02a386e0c8e1ea2c99b112c7439a2113624070cbec0242590",
+      "geometry": 45,
+      "frames": 51,
+      "axes": 29,
+      "totalIndexedAreaMm2": 2703270.4841,
+      "triangles": 384994,
+      "zeroAreaTriangles": 42,
+      "maxBoundErrorMm": 0.0000499628067025526,
+      "trackedSamples": 14942,
+      "maxGLBComponentDifference": 0,
+      "profiles": [
+        {
+          "name": "Walk",
+          "shape": {
+            "envelopeMm": [
+              [
+                463.47491,
+                500.08964
+              ],
+              [
+                1256.48472,
+                1314.57036
+              ],
+              [
+                239.36859,
+                692.95311
+              ]
+            ],
+            "lowMm": [
+              -0.00997,
+              0.11647
+            ],
+            "linkSampleCount": 482,
+            "disagree": 0,
+            "stationary": 298,
+            "empty": [],
+            "peakByLink": [
+              {
+                "mm": 8.403391,
+                "sample": 38
+              },
+              {
+                "mm": 0.06438,
+                "sample": 10
+              }
+            ],
+            "stepOverHalfMm": [
+              {
+                "sample": 38,
+                "index": 0,
+                "shiftMm": 8.403391
+              }
+            ],
+            "peakSample": 38,
+            "peakIndex": 0,
+            "peakStepXZmm": 8.403391,
+            "lowMinusNominalMm": [
+              -0.01019,
+              0.00549
+            ],
+            "endpointErrorMm": [
+              0.000032,
+              0.014476
+            ],
+            "descriptionMassCenterYmm": [
+              661.65039,
+              711.71153
+            ]
+          },
+          "tracks": 31,
+          "samples": 241,
+          "fullPoseTravelMm": 4687.54325,
+          "outsideSamples": 0
+        },
+        {
+          "name": "Turn",
+          "shape": {
+            "envelopeMm": [
+              [
+                316.85962,
+                477.94182
+              ],
+              [
+                1311.2437,
+                1315.79889
+              ],
+              [
+                239.36859,
+                468.33449
+              ]
+            ],
+            "lowMm": [
+              -0.02417,
+              0.07477
+            ],
+            "linkSampleCount": 482,
+            "disagree": 0,
+            "stationary": 335,
+            "empty": [],
+            "peakByLink": [
+              {
+                "mm": 0.159581,
+                "sample": 23
+              },
+              {
+                "mm": 0.159571,
+                "sample": 23
+              }
+            ],
+            "stepOverHalfMm": [],
+            "peakSample": 23,
+            "peakIndex": 0,
+            "peakStepXZmm": 0.159581,
+            "lowMinusNominalMm": [
+              -0.02417,
+              0.00259
+            ],
+            "endpointErrorMm": [
+              0.000004,
+              0.014922
+            ],
+            "descriptionMassCenterYmm": [
+              703.52786,
+              710.53268
+            ]
+          },
+          "tracks": 31,
+          "samples": 241,
+          "fullPoseTravelMm": 392.64634,
+          "outsideSamples": 0
+        }
+      ]
+    },
+    "spot": {
+      "file": "Spot.glb",
+      "sha256": "36d660c493652bbd267086de49c06864f6efc6943b970fd8298c24c3a61afc08",
+      "geometry": 762,
+      "frames": 20,
+      "axes": 12,
+      "totalIndexedAreaMm2": 7900166.2765,
+      "triangles": 74016,
+      "zeroAreaTriangles": 0,
+      "maxBoundErrorMm": 0.00004807472231505017,
+      "trackedSamples": 9158,
+      "maxGLBComponentDifference": 0,
+      "profiles": [
+        {
+          "name": "Trot",
+          "shape": {
+            "envelopeMm": [
+              [
+                501.80966,
+                510.76786
+              ],
+              [
+                607.38787,
+                630.23078
+              ],
+              [
+                1114.8082,
+                1151.71162
+              ]
+            ],
+            "lowMm": [
+              -0.00003,
+              0.57302
+            ],
+            "linkSampleCount": 964,
+            "disagree": 0,
+            "stationary": 586,
+            "empty": [
+              202
+            ],
+            "peakByLink": [
+              {
+                "mm": 0.07025,
+                "sample": 10
+              },
+              {
+                "mm": 0.20385,
+                "sample": 196
+              },
+              {
+                "mm": 0.20385,
+                "sample": 196
+              },
+              {
+                "mm": 0.07024,
+                "sample": 10
+              }
+            ],
+            "stepOverHalfMm": [],
+            "peakSample": 196,
+            "peakIndex": 1,
+            "peakStepXZmm": 0.20385,
+            "lowMinusNominalMm": [
+              -0.00001,
+              0.00001
+            ],
+            "endpointErrorMm": [
+              0.000001,
+              0.000337
+            ]
+          },
+          "tracks": 19,
+          "samples": 241,
+          "fullPoseTravelMm": 3354.20439,
+          "outsideSamples": 0
+        },
+        {
+          "name": "Turn",
+          "shape": {
+            "envelopeMm": [
+              [
+                501.8903,
+                1141.76773
+              ],
+              [
+                609.36218,
+                618.1743
+              ],
+              [
+                742.93617,
+                1130.14261
+              ]
+            ],
+            "lowMm": [
+              -0.00002,
+              0.57304
+            ],
+            "linkSampleCount": 964,
+            "disagree": 0,
+            "stationary": 664,
+            "empty": [
+              179
+            ],
+            "peakByLink": [
+              {
+                "mm": 0.169189,
+                "sample": 173
+              },
+              {
+                "mm": 0.169194,
+                "sample": 20
+              },
+              {
+                "mm": 0.169194,
+                "sample": 20
+              },
+              {
+                "mm": 0.169189,
+                "sample": 173
+              }
+            ],
+            "stepOverHalfMm": [],
+            "peakSample": 20,
+            "peakIndex": 1,
+            "peakStepXZmm": 0.169194,
+            "lowMinusNominalMm": [
+              -0.00001,
+              0.00001
+            ],
+            "endpointErrorMm": [
+              0.000003,
+              0.000112
+            ]
+          },
+          "tracks": 19,
+          "samples": 241,
+          "fullPoseTravelMm": 853.98,
+          "outsideSamples": 0
+        }
+      ]
+    },
+    "tello": {
+      "file": "Tello-EDU.glb",
+      "sha256": "ddfe869283bffc5289bd7a47bc8b7aa6a08c3d49e66ef1ffc6b2527de39c65d9",
+      "geometry": 322,
+      "frames": 7,
+      "axes": 4,
+      "totalIndexedAreaMm2": 61386.8168,
+      "triangles": 45924,
+      "zeroAreaTriangles": 0,
+      "maxBoundErrorMm": 0.000049938964842510813,
+      "trackedSamples": 3615,
+      "maxGLBComponentDifference": 0,
+      "profiles": [
+        {
+          "name": "Rise",
+          "shape": {
+            "envelopeMm": [
+              [
+                175.39006,
+                176.10833
+              ],
+              [
+                42.23,
+                44.22425
+              ],
+              [
+                168.19008,
+                168.96367
+              ]
+            ],
+            "lowMm": [
+              0,
+              180.88412
+            ],
+            "worstRate": 1508.112201,
+            "rotorBottomMm": [
+              36.43,
+              218.66035
+            ]
+          },
+          "tracks": 7,
+          "samples": 241,
+          "fullPoseTravelMm": 1455.40272,
+          "outsideSamples": 0
+        },
+        {
+          "name": "Bank",
+          "shape": {
+            "envelopeMm": [
+              [
+                175.29134,
+                198.10372
+              ],
+              [
+                42.23,
+                52.2459
+              ],
+              [
+                168.19007,
+                193.75632
+              ]
+            ],
+            "lowMm": [
+              0,
+              181.12069
+            ],
+            "worstRate": 1508.112807,
+            "rotorBottomMm": [
+              36.43,
+              220.40733
+            ]
+          },
+          "tracks": 8,
+          "samples": 241,
+          "fullPoseTravelMm": 1478.72419,
+          "outsideSamples": 0
+        }
+      ]
+    }
+  }
+}

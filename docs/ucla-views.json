@@ -1,0 +1,122 @@
+[
+ {
+  "tag": "u0",
+  "scale": 41.647674560546875,
+  "observed": 589443,
+  "trusted": 574656,
+  "median_cycle": 0.19397719204425812,
+  "median_offset": 1.0951226949691772,
+  "median_logdepth": 0.021115737035870552,
+  "overlap": 550612,
+  "kept": 581336,
+  "weight": 0.73672
+ },
+ {
+  "tag": "u1",
+  "scale": 26.946069717407227,
+  "observed": 804599,
+  "trusted": 787645,
+  "median_cycle": 0.25288665294647217,
+  "median_offset": 9.73622989654541,
+  "median_logdepth": 0.014865734614431858,
+  "overlap": 782520,
+  "kept": 792598,
+  "weight": 0.75479
+ },
+ {
+  "tag": "u2",
+  "scale": 13.03512954711914,
+  "observed": 884736,
+  "trusted": 751931,
+  "median_cycle": 0.5102735757827759,
+  "median_offset": 4.092978477478027,
+  "median_logdepth": 0.027628833428025246,
+  "overlap": 730833,
+  "kept": 780300,
+  "weight": 0.56849
+ },
+ {
+  "tag": "u3",
+  "scale": 7.5335893630981445,
+  "observed": 884736,
+  "trusted": 767107,
+  "median_cycle": 0.45404523611068726,
+  "median_offset": 1.3375052213668823,
+  "median_logdepth": 0.07481907308101654,
+  "overlap": 756832,
+  "kept": 792445,
+  "weight": 0.53297
+ },
+ {
+  "tag": "u4",
+  "scale": 8.660043716430664,
+  "observed": 859234,
+  "trusted": 591077,
+  "median_cycle": 0.8277221918106079,
+  "median_offset": 1.470974326133728,
+  "median_logdepth": 0.04256034642457962,
+  "overlap": 526941,
+  "kept": 630108,
+  "weight": 0.27204
+ },
+ {
+  "tag": "u5",
+  "scale": 44.54240417480469,
+  "observed": 626153,
+  "trusted": 604361,
+  "median_cycle": 0.15481607615947723,
+  "median_offset": 0.841938316822052,
+  "median_logdepth": 0.0452592708170414,
+  "overlap": 445896,
+  "kept": 608850,
+  "weight": 0.64562
+ },
+ {
+  "tag": "u6",
+  "scale": 14.606544494628906,
+  "observed": 553001,
+  "trusted": 361958,
+  "median_cycle": 0.36813536286354065,
+  "median_offset": 1.1415343284606934,
+  "median_logdepth": 0.19966688752174377,
+  "overlap": 146532,
+  "kept": 380309,
+  "weight": 0.26198
+ },
+ {
+  "tag": "u7",
+  "scale": 8.399930000305176,
+  "observed": 585812,
+  "trusted": 492027,
+  "median_cycle": 0.18515600264072418,
+  "median_offset": 9.817632675170898,
+  "median_logdepth": 0.1257553994655609,
+  "overlap": 243476,
+  "kept": 516263,
+  "weight": 0.43253
+ },
+ {
+  "tag": "u8",
+  "scale": 8.106280326843262,
+  "observed": 884736,
+  "trusted": 482257,
+  "median_cycle": 2.403792381286621,
+  "median_offset": 8.090901374816895,
+  "median_logdepth": 0.03251069784164429,
+  "overlap": 550360,
+  "kept": 554235,
+  "weight": 0.17354
+ },
+ {
+  "tag": "u9",
+  "scale": 8.212252616882324,
+  "observed": 884736,
+  "trusted": 621509,
+  "median_cycle": 0.7782109975814819,
+  "median_offset": 4.203458309173584,
+  "median_logdepth": 0.023397931829094887,
+  "overlap": 613163,
+  "kept": 659415,
+  "weight": 0.27435
+ }
+]

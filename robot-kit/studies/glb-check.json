@@ -1,0 +1,177 @@
+{
+  "description": "Independent glTF 2.0 geometry evaluation at exported samples. The floor test compares the lowest attached foot vertex with 0.5 mm. Horizontal distance uses the corresponding pivot between adjacent low samples. Deliberately independent of contact flags at measurement time.",
+  "models": {
+    "g1": {
+      "sha256": "af936209c6b4ace02a386e0c8e1ea2c99b112c7439a2113624070cbec0242590",
+      "file": "Unitree-G1.glb",
+      "trials": [
+        {
+          "clip": "Walk with root motion",
+          "frames": 241,
+          "vertexVisits": 59630871,
+          "maxBoundDeltaMm": 0.0004249247999723593,
+          "maxPivotDeltaMm": 0.0003180795256412239,
+          "maxBottomDeltaMm": 0.00011350735522349352,
+          "maxMassCenterDeltaMm": 0.00010353768539062003,
+          "noFootBelowBand": [],
+          "lowPairs": 298,
+          "flagDisagreements": 0,
+          "peak": {
+            "horizontalMm": 8.403359886177828,
+            "link": "left_ankle_roll_link",
+            "samples": [
+              37,
+              38
+            ],
+            "pivotsMm": [
+              [
+                118.50000961330525,
+                35.40036299825667,
+                0.0645211263668737
+              ],
+              [
+                118.50443979250092,
+                35.41107600931746,
+                8.4678798447684
+              ]
+            ]
+          }
+        },
+        {
+          "clip": "Turn in place",
+          "frames": 241,
+          "vertexVisits": 59630871,
+          "maxBoundDeltaMm": 0.00009310443124377343,
+          "maxPivotDeltaMm": 0.00010011810238097496,
+          "maxBottomDeltaMm": 0.0001027995730474851,
+          "maxMassCenterDeltaMm": 0.00004859338548612868,
+          "noFootBelowBand": [],
+          "lowPairs": 335,
+          "flagDisagreements": 0,
+          "peak": {
+            "horizontalMm": 0.159591483122083,
+            "link": "right_ankle_roll_link",
+            "samples": [
+              22,
+              23
+            ],
+            "pivotsMm": [
+              [
+                -118.49965287146595,
+                35.399765533209674,
+                0.2871594661828488
+              ],
+              [
+                -118.49915863634801,
+                35.39977917826212,
+                0.4467501840105292
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "spot": {
+      "sha256": "36d660c493652bbd267086de49c06864f6efc6943b970fd8298c24c3a61afc08",
+      "file": "Spot.glb",
+      "trials": [
+        {
+          "clip": "Walk with root motion",
+          "frames": 241,
+          "vertexVisits": 14520732,
+          "maxBoundDeltaMm": 0.00010306472677257261,
+          "maxPivotDeltaMm": 0.00012338653550614254,
+          "maxBottomDeltaMm": 0.000004974470144247789,
+          "noFootBelowBand": [
+            {
+              "sample": 202,
+              "lowestMm": 0.5730241537094116
+            }
+          ],
+          "lowPairs": 586,
+          "flagDisagreements": 0,
+          "peak": {
+            "horizontalMm": 0.20384788513183594,
+            "link": "Front right toe",
+            "samples": [
+              195,
+              196
+            ],
+            "pivotsMm": [
+              [
+                -215.99999070167542,
+                32.00001269578934,
+                2890.5809819698334
+              ],
+              [
+                -215.99999070167542,
+                32.00001269578934,
+                2890.784829854965
+              ]
+            ]
+          }
+        },
+        {
+          "clip": "Turn in place",
+          "frames": 241,
+          "vertexVisits": 14520732,
+          "maxBoundDeltaMm": 0.00007195324678832549,
+          "maxPivotDeltaMm": 0.000035755285125560476,
+          "maxBottomDeltaMm": 0.00000499680518828427,
+          "noFootBelowBand": [
+            {
+              "sample": 179,
+              "lowestMm": 0.573035329580307
+            }
+          ],
+          "lowPairs": 664,
+          "flagDisagreements": 0,
+          "peak": {
+            "horizontalMm": 0.1692099045808615,
+            "link": "Front left toe",
+            "samples": [
+              172,
+              173
+            ],
+            "pivotsMm": [
+              [
+                349.2243384851158,
+                31.999997794628143,
+                -121.23677789060915
+              ],
+              [
+                349.1688165092786,
+                32.00000897049904,
+                -121.39661938086557
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "tello": {
+      "sha256": "ddfe869283bffc5289bd7a47bc8b7aa6a08c3d49e66ef1ffc6b2527de39c65d9",
+      "file": "Tello-EDU.glb",
+      "trials": [
+        {
+          "clip": "Rise and settle",
+          "frames": 241,
+          "vertexVisits": 7834910,
+          "maxBoundDeltaMm": 0.000017403511179736597,
+          "maxPivotDeltaMm": 0.000021577901776481667,
+          "maxBottomDeltaMm": 0.000021889480677828033,
+          "maxPhaseDeltaDeg": 0.000004577679192152573
+        },
+        {
+          "clip": "Bank, yaw and land",
+          "frames": 241,
+          "vertexVisits": 7834910,
+          "maxBoundDeltaMm": 0.000018264306419268905,
+          "maxPivotDeltaMm": 0.000021765713000831965,
+          "maxBottomDeltaMm": 0.000022214784166862955,
+          "maxPhaseDeltaDeg": 0.000004504820196871151
+        }
+      ]
+    }
+  }
+}

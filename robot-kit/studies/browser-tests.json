@@ -1,0 +1,53 @@
+{
+  "html": "353349f646cbbd60f8d29129e3277cb659143a3894e100ba98d6055ccd9afa0c",
+  "browser": "148.0.7778.96",
+  "offline": true,
+  "models": {
+    "g1": {
+      "total": 45,
+      "axes": 29,
+      "validatedAxes": 29,
+      "selected": "g1-0032",
+      "distanceMm": 583.858197
+    },
+    "spot": {
+      "total": 762,
+      "axes": 12,
+      "validatedAxes": 12,
+      "selected": "spot-0011",
+      "distanceMm": 415.453125
+    },
+    "tello": {
+      "total": 322,
+      "axes": 4,
+      "validatedAxes": 4,
+      "selected": "tello-0211",
+      "distanceMm": 145.731172
+    }
+  },
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      1024,
+      720
+    ],
+    [
+      840,
+      680
+    ],
+    [
+      390,
+      840
+    ],
+    [
+      360,
+      780
+    ]
+  ],
+  "downloads": 21,
+  "errors": 0,
+  "networkRequests": 0
+}

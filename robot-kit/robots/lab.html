@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Robot workbench · Open Campus 3D</title>
+<link rel="icon" href="data:,">
+<style>/* STYLE */</style>
+<body>
+<header>
+ <div class="wordmark"><svg width="33" height="35" viewBox="0 0 33 35" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="m16.5 2 13.4 7.5v15L16.5 32 3 24.5v-15Z"/><path d="M3 9.5 16.5 17l13.4-7.5M16.5 32V17M23 6l-13.4 7.4V21l6.8 3.8"/></g><circle cx="23.2" cy="13.1" r="3.1" fill="#ee793e"/></svg><div>Open Campus 3D<small>Robot workbench</small></div></div>
+ <nav class="switcher" aria-label="Robot">
+  <button data-id="g1"><span>01</span> Unitree G1</button><button data-id="spot"><span>02</span> Spot</button><button data-id="tello"><span>03</span> Tello EDU</button>
+ </nav>
+ <div class="header-actions">
+  <button id="sources" aria-label="Sources and credits" title="Sources and credits"><i data-icon="book"></i><span>Sources</span></button>
+  <button id="export" aria-label="Export"><i data-icon="down"></i><span>Export</span></button>
+ </div>
+</header>
+<main>
+ <div class="left">
+  <section id="viewport" aria-label="Robot model">
+   <canvas id="floor" aria-hidden="true"></canvas>
+   <canvas id="stage" aria-label="Interactive 3D robot. Drag to orbit or select a surface to inspect a piece." tabindex="0"></canvas>
+   <canvas id="overlay" aria-hidden="true"></canvas>
+   <div class="title" id="hero">
+    <div class="eyebrow" id="type">Loading geometry</div>
+    <h1 id="modelName">Robot workbench</h1>
+    <p id="byline">Restoring local files</p>
+   </div>
+   <div id="studio" aria-label="View tools">
+    <div class="toolset">
+     <button id="home" title="Fit the complete model (F)" aria-label="Fit complete model" data-tip="Fit model"><i data-icon="fit"></i></button>
+     <button id="focus" title="Follow the selection (C)" aria-label="Follow selection" data-tip="Focus"><i data-icon="lens"></i></button>
+     <button id="solo" title="Show the selected piece alone (I)" aria-label="Isolate piece" data-tip="Isolate"><i data-icon="cube"></i></button>
+    </div>
+    <div class="toolset">
+     <button id="measure" title="Toggle local bounds or pivot direction (M)" aria-label="Show measurements" data-tip="Measure"><i data-icon="ruler"></i></button>
+     <button id="calipers" title="Track the distance between two surfaces (D)" aria-label="Measure two points" data-tip="Two points"><i data-icon="span"></i></button>
+     <button id="trail" title="Trace the selection across this motion (T)" aria-label="Trace selection" data-tip="Motion trail"><i data-icon="trail"></i></button>
+     <button id="tags" title="Toggle the on-model label (L)" aria-label="Show label" data-tip="Labels"><i data-icon="pin"></i></button>
+     <button id="turntable" title="Toggle automatic orbit" aria-label="Orbit automatically" data-tip="Orbit"><i data-icon="orbit"></i></button>
+    </div>
+   </div>
+   <div id="cameraRow">
+    <select id="view" aria-label="Camera view"><option value="orbit">Orbit view</option><option value="front">Front</option><option value="left">Left</option><option value="back">Rear</option><option value="right">Right</option><option value="top">Above</option></select>
+    <div id="metric"><div id="line"></div><span></span></div>
+   </div>
+   <div id="pair" hidden>
+     <div class="caption"><small>Model distance</small><button id="pairClose" title="Close distance tool" aria-label="Close distance tool">×</button></div>
+     <div id="length"></div>
+     <div id="pins"></div>
+     <div id="pairActions"><button data-do="measureReport" id="pairReport">Trace <i data-icon="arrow"></i></button><button id="pairReset">Reset</button></div>
+   </div>
+   <div id="pathKey" hidden><span>Past</span><span>Future</span><small>Studio path</small></div>
+   <p id="help">Drag to orbit · Scroll to zoom · Click a surface</p>
+   <div id="warning" hidden role="alert"></div>
+  </section>
+  <section class="transport" aria-label="Animation controls">
+   <div class="timing">
+    <div class="scrub"><input type="range" aria-label="Animation frame" min="0" max="240" step="1" id="time" value="0"></div>
+    <div class="clock"><span id="now">0.00</span> / 4.00 s</div>
+   </div>
+   <div class="bar">
+    <div class="modes" id="modes"></div>
+    <div class="playback">
+     <button id="previous" aria-label="Previous frame" title="Previous frame (left arrow)"><i data-icon="prev"></i></button>
+     <button id="play" title="Play or pause (space)"><i data-icon="pause"></i></button>
+     <button id="step" aria-label="Next frame" title="Next frame (right arrow)"><i data-icon="next"></i></button>
+    </div>
+    <div class="options">
+     <span class="frame" id="frame">000</span>
+     <button id="loop" title="Repeat motion" aria-label="Loop"><i data-icon="loop"></i></button>
+     <select id="rate" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    </div>
+   </div>
+  </section>
+ </div>
+ <aside>
+  <nav class="tabs" aria-label="Inspector">
+   <button id="motion" data-tab="motion">Motion</button><button id="pieces" data-tab="pieces">Pieces <sup id="count"></sup></button><button id="specs" data-tab="specs">Specs</button>
+  </nav>
+  <section id="tp-motion" class="pane">
+   <div id="reading">
+    <div class="caption"><small id="axisCaption"></small><button id="axisMore" class="subtle" title="Open axis details">Details <i data-icon="arrow"></i></button></div>
+    <div class="reading-heading"><h2 id="axisName"></h2><strong id="value">—</strong></div>
+    <div class="chart"><canvas id="graph" aria-label="Selected axis sampled over four seconds. Click to seek."></canvas></div>
+    <div class="numbers"><div><span>Minimum</span><b id="axisMin"></b></div><div><span>Maximum</span><b id="axisMax"></b></div><div><span id="changeLabel">Rate</span><b id="axisRate"></b></div></div>
+    <button id="mechanics" class="footline" data-do="mechanics" title="Inspect the movement at this sample"><span id="indicatorLabel">Feet</span><span id="pads"></span><span id="distance"></span><i data-icon="arrow"></i></button>
+   </div>
+   <div class="rack"><h3 id="rackTitle">Axes</h3><span id="units"></span></div>
+   <div id="axes" class="scroller"></div>
+  </section>
+  <section id="tp-pieces" class="pane" hidden>
+   <div id="card"></div>
+   <div class="controls">
+    <div class="search"><i data-icon="search"></i><input type="search" id="find" placeholder="Find a piece, link or ID" aria-label="Search this model’s geometry"></div>
+    <select id="group" aria-label="Filter by group"></select>
+   </div>
+   <div class="caption listhead"><small id="resultCount"></small><button id="clear" class="subtle">Clear filters</button></div>
+   <div class="scroller" id="index"></div>
+  </section>
+  <section id="tp-specs" class="pane scroller" hidden></section>
+  <div class="footer"><span><b></b> Kinematic model</span><button id="keys"><i data-icon="keyboard"></i> Shortcuts</button></div>
+ </aside>
+</main>
+<dialog id="dialog">
+ <div class="modal-head"><small id="modalKind"></small><button id="close" title="Close (Esc)" aria-label="Close dialog">×</button></div>
+ <article id="article"></article>
+</dialog>
+<p id="live" aria-live="polite"></p>
+<!-- BUILD -->
+</body></html>

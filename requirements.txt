@@ -1,0 +1,6 @@
+embreex==4.4.0.post1
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+plyfile==1.1.5
+scipy==1.18.1

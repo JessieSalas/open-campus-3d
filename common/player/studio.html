@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__TITLE__ · Open Campus 3D</title>
+<style>
+:root{color-scheme:dark;--lime:#fee3a1;--ink:#11201d;--paper:#faf8ec;--mint:#d0dacc;font:500 15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{min-height:100dvh;margin:0;color:var(--paper);background:#17211e;overflow:hidden}
+body.hidden .chrome,body.hidden #notes{display:none}
+canvas#screen{position:fixed;inset:0;width:100%;height:100dvh;cursor:grab;touch-action:none;outline:none;background:transparent}
+#screen:active{cursor:grabbing}
+button,select,input{font:inherit;color:inherit;cursor:pointer;outline-offset:4px}
+button,select{background:#141c1cf0;border:1px solid #dbe0d753;border-radius:9px;min-height:40px;padding:0 14px;font-size:14px;transition:background .18s,color .18s;letter-spacing:-.2px}
+button:hover,select:hover{background:#344442}
+option{background:#151c1c}
+header,footer{pointer-events:none;position:fixed;z-index:3;left:0;right:0;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:24px 3vw}
+header{top:0;padding-bottom:88px;background:linear-gradient(180deg,#050e15ad,transparent)}
+header button,footer button,header select,footer input,footer select{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:-.5px;font-size:18px;text-shadow:0 1px 6px #0006}
+.brand svg{width:34px;height:34px;fill:none;stroke:var(--lime);stroke-width:2.1}
+.sub{font-weight:600;letter-spacing:1.8px;font-size:10px;text-transform:uppercase;color:var(--lime)}
+.controls{display:flex;gap:8px;align-items:center}
+footer{bottom:0;display:block;background:linear-gradient(transparent,#090e12d0 62%,#090f12e3);padding:102px 3vw max(25px,env(safe-area-inset-bottom))}
+h1,h2{font-weight:400;font-family:Georgia,serif;letter-spacing:-.045em;margin:0}
+h1{font-size:clamp(30px,3.35vw,61px);line-height:1.15;margin:6px 0}
+h2{font-size:34px;margin-bottom:14px}
+#stats,.time{font-variant-numeric:tabular-nums;font-size:13px;color:#efeee6}
+.title{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.transport{display:flex;align-items:center;gap:16px;margin-top:22px}
+#play,#close{font-weight:600;border:none;color:var(--ink);background:var(--lime);min-width:107px;pointer-events:auto}
+#play:hover,#close:hover{background:#f5ffd6}
+.time{white-space:nowrap;font:12px ui-monospace,Menlo,monospace}
+.track{flex:1;position:relative;height:24px}
+#scrub{position:absolute;inset:0;width:100%;margin:0;accent-color:var(--lime);background:none;z-index:1}
+#ticks{position:absolute;inset:0 7px}
+#ticks i{position:absolute;top:21px;display:block;height:5px;width:1px;background:#ffffffa3}
+#notes{position:fixed;right:3vw;top:20px;z-index:8;max-height:calc(100dvh - 40px);overflow:auto;width:min(458px,94vw);background:#0f1b1bfa;color:#f5f6ed;border:1px solid #56615e;border-radius:18px;padding:24px;box-shadow:0 12px 50px #0004;line-height:1.55}
+#notes a{color:var(--lime);text-underline-offset:3px}
+#close{float:right;min-width:auto}#notes hr{border:0;border-top:1px solid #ffffff31;margin:18px 0}
+#notes{overflow-wrap:anywhere}#notes h3{font-size:18px;margin:.9em 0 .3em;color:var(--lime)}
+#notes table{font:13px/1.4 -apple-system,sans-serif;border-collapse:collapse}
+#notes th{white-space:nowrap}#notes td,#notes th{border-bottom:1px solid #fff3;padding:6px 4px;vertical-align:top;text-align:left}
+#notes code{color:#f1d8a2;font-size:.9em}
+#credits{font-size:13px;color:#d3dcd3}
+kbd{color:var(--lime)}
+#guide{position:fixed;z-index:10;inset:0;display:grid;place-items:center;pointer-events:none;background:#152320;color:#fbfbee;transition:opacity .35s}
+#guide div{width:min(620px,84vw)}
+#guide strong{font:400 clamp(32px,5vw,68px)/1.1 Georgia,serif;letter-spacing:-.045em;display:block;margin-top:12px}
+progress{width:100%;height:5px;accent-color:var(--lime);margin:36px 0 8px}
+#msg{font-size:14px;color:#dce4db}
+#route{position:fixed;left:3vw;top:80px;max-width:32vw;min-height:34px;padding:0 10px;pointer-events:auto;font-size:13px}
+#place{max-width:24vw}
+@media(max-width:1010px){.title .controls{gap:5px}button,select{font-size:13px;padding:0 9px}#reset{display:none}#place{max-width:21vw}}
+#speed{min-width:52px;padding:0 6px}.track{min-width:42px}#info{color:var(--lime)}#edge[aria-pressed=true],#day[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+@media(max-width:810px){
+ #route{left:16px;top:60px;max-width:calc(100vw - 32px);font-size:12px;min-height:32px}
+ #place{max-width:42vw}
+ @media(max-width:460px){header{padding-right:10px!important}.brand{font-size:13px!important}.brand svg{display:none}#robot{max-width:26vw!important}}
+ 
+ header,footer{padding-left:16px;padding-right:16px}
+ header{align-items:flex-start;padding-top:18px}
+ .brand{font-size:15px;gap:6px;line-height:1.3}
+ .controls #layer{display:block;position:fixed;right:14px;top:60px;min-height:32px;max-width:34vw}
+ #route{max-width:56vw}
+ .brand .sub,#fullscreen,#reset,#ticks,.time .total{display:none}
+ .brand svg{width:24px;height:26px}
+ .controls{gap:5px}
+ button,select{font-size:12px;padding:0 10px;min-height:37px}
+ #robot{max-width:30vw}
+ .transport{gap:9px;margin-top:14px}
+ #play{min-width:78px}
+ #stats{font-size:11px}
+ #place{max-width:40vw}h1{margin-bottom:4px}
+ .title{display:block}.title .controls{margin-top:12px}
+}
+@media(max-height:500px){header{padding-top:10px}footer{padding-bottom:10px}.title{display:flex}.title h1{font-size:24px}.transport{margin-top:7px}#stats{display:none}}
+#detailMode[aria-pressed=true]{border-color:#f5e2a3;color:#ffeca9} @media(max-width:1080px){#detailMode{display:none}}#keyline{position:fixed;left:3vw;top:124px;font-size:13px;line-height:1.65;max-width:90vw;padding:9px 14px;border-radius:9px;background:#101c21ec;color:#fff;font-weight:500;pointer-events:none}#keyline b{white-space:nowrap}#keyline i{display:inline-block;width:140px;height:9px;border-radius:3px;background:linear-gradient(to right,#ffdb76,#36af94,#302254);margin:0 6px}@media(max-width:810px){#keyline{left:16px;top:101px;font-size:11px}} </style>
+<canvas id="screen" tabindex="0" aria-label="Free 3D view of __TITLE__"></canvas>
+<header class="chrome"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 10 18 2 34 10 18 18Z M2 17 18 25 34 17 M2 24 18 32 34 24"/></svg><div>Open Campus 3D<div class="sub">Walk &nbsp; / &nbsp; __NO__</div></div></div><div class="controls"><select id="layer" aria-label="Scene layers"><option value="all">Full scene</option><option value="raw">Without sky</option><option value="depth">Surface depth</option><option value="source">Texture sources</option><option value="mesh">Surfaces only</option><option value="field">Points only</option></select><select id="robot" aria-label="Robot"></select><button id="detailMode" aria-pressed="true">High detail</button><button id="fullscreen" aria-label="Full screen">Full screen</button><button id="info">Field notes</button></div><select id="route" aria-label="Camera walk"></select></header>
+<div id="keyline" class="chrome" hidden></div>
+<footer class="chrome">
+<div class="title"><div><div class="sub" id="kind">__KIND__</div><h1>__TITLE__</h1><div id="stats">Loading the field</div></div>
+<div class="controls"><button id="prev" aria-label="Previous stop">←</button><select id="place" aria-label="Jump along route"></select><button id="next" aria-label="Next stop">→</button><button id="reset">Reset</button><button id="hide">Hide UI</button></div></div>
+<div class="transport"><button id="play">▶ &nbsp; Walk</button><select id="speed" aria-label="Playback speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select><div class="track"><div id="ticks"></div><input aria-label="Time along walk" id="scrub" type="range" min="0" max="599" step="1" value="0"></div><div class="time"><span id="clock">00:00</span><span class="total"> / 00:25</span></div></div>
+</footer>
+<section id="notes" aria-label="Field notes and controls" hidden>
+<button id="close">Done</button><h2>Field notes</h2>
+<p id="wireCount"></p><div id="detail">__DETAIL__</div>
+<hr><div class="sub">Inspect the model</div>
+<p>Texture sources indicate how a material got its appearance. Teal means a photographic source was used, orange means inferred or generated appearance and gray indicates mixed or unspecified sources. The label applies to a whole material. It cannot verify individual pixels, dates or building dimensions. Surface depth shows radial distance in approximate local units on a logarithmic scale. These modes hide sky and Gaussian details.</p>
+<hr>
+<div class="sub">Navigation</div>
+<p>Choose a walk in the top bar, or press <kbd>T</kbd> to switch routes. Play the walk or scrub to any point. Use the speed menu to slow the walk. Select a stop by name to explore other viewpoints. Drag to look around. Scroll or pinch to move. <kbd>W A S D</kbd> moves the camera, <kbd>Q E</kbd> changes height and <kbd>Shift</kbd> speeds up. Use the arrows for stops and <kbd>R</kbd> to return to the route.</p>
+<p>Double-click the scene or press <kbd>H</kbd> to hide or restore the controls. Press <kbd>Escape</kbd> to restore them at any time.</p>
+<p>Select a robot to drive it with the movement keys. The robot samples height and sunlight near each walk. A stencil clips its moving links against the solid mesh. Gaussian points do not occlude it. Shadows use a local plane and a robot can cross obstacles. These controls illustrate motion and scale rather than full collision physics.</p>
+<p>For the original framing, use a 16:10 window. The standalone player draws triangles and any Gaussian points with a shared depth test. Select a layer in the top bar to see its contribution. To see exactly what the renderer adds overhead, choose Without sky. Press V to switch between detail and economy modes. The display sky is excluded from the primary Sunnyvale comparison.</p>
+<hr><div id="credits">__CREDIT__</div>
+</section>
+<div id="guide"><div><span class="sub">Open Campus 3D &nbsp; / &nbsp; __NO__</span><strong>__TITLE__</strong><progress id="p" max="4" value="0"></progress><div id="msg">Reading local scene</div></div></div>
+<script id="vs" type="text/plain">__VERTEX__</script>
+<script id="fs" type="text/plain">__FRAGMENT__</script>
+<script id="worker" type="text/plain">__SORT__</script>
+<script type="application/json" id="manifest">__MANIFEST__</script>
+__BLOBS__
+<script>__CREW__</script><script>__APP__</script>
+</html>
+
+
+
+
+
+

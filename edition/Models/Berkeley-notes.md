@@ -1,0 +1,11 @@
+Start on Upper Sproul. Look up as you approach the star. Keep moving through the arch, then look back from Strawberry Creek bridge. The lettering and raised star face Sproul. The bridge side has an unlettered bronze band and the backs of the star rays. Try “Bridge to Upper Sproul” for the narrow east opening or “Across Sproul” for the walk from Zellerbach Hall through both levels of the plaza.
+
+All eight walks share one model. The gate combines photographs from 2012, 2013 and 2019. I fitted the lamp spacing to the laser survey and matched photographs from both sides. The three bronze screens use solid meshes with 714 modeled openings. Follow the thin slots around the back of the inscription. Light should pass between the paired scrolls when you move sideways. The shafts and globe lamps have solid profiles. Look for changes in what you can see between the posts.
+
+The inscription and patina draw on photographs. I traced the sunburst from the backlit view and repeated the measured scroll patterns where buildings or branches obscured the gaps. Thickness, subtle relief, shading and the mounting collars are estimates. The outer lamps borrow glass from the neighboring globes. The metal silhouette is geometric. The paving shadow is a static approximation.
+
+The survey also informed the bridge rails, creek bank, tree envelopes and the café roof. Individual branches, the railing pattern, shadows, reflections, parts of the paving and distant buildings are inferred. Several stone and plant textures repeat. Leaves and fine openings can shimmer at a distance. This is a composite of several years, with no verification of current site conditions.
+
+The campus adopted [Student Center as an interim name in April 2026](https://news.berkeley.edu/2026/04/16/uc-berkeleys-student-center-will-no-longer-bear-cesar-chavezs-name/). The lettering here is an estimate. At the south crossing I used the [city’s June 2026 planning packet](https://berkeleyca.gov/sites/default/files/2026-06/Supp%202%20Packet%206.9.26-%2328%20Proposed%20FY%202027-%20FY%202031%20Five-Year%20CIP%20Cover%20page.pdf#page=3). Use [campus maps](https://www.berkeley.edu/map/) for directions.
+
+A disconnected group of 29 foliage patches above Sproul Hall was removed during camera review.
