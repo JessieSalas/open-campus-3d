@@ -6,7 +6,7 @@ Please keep these links and licenses with the models, reposts, renders and adapt
 |---|---|
 | UC Berkeley · Sproul and Sather Gate | [Photography, map data, lidar, material studies and changes](edition/Models/Berkeley-credits.md) |
 | UCLA · Royce Hall and Dickson Plaza | [Photography, map data, lidar, material studies and changes](edition/Models/UCLA-credits.md) |
-| Stanford · Memorial Church and Main Quad | [Photography, map data, lidar, material studies and changes](edition/Models/Stanford-credits.md) |
+| Stanford · Memorial Church, Main Quad and Hoover Tower | [Photography, map data, lidar, material studies and changes](edition/Models/Stanford-credits.md) |
 | Robot models and inspector | [Original work, Unitree Robotics and PlayCanvas](robot-kit/NOTICE.md) · [Unitree BSD 3-Clause](robot-kit/UNITREE-LICENSE.txt) · [PlayCanvas MIT](robot-kit/PlayCanvas-LICENSE.txt) |
 | Sunnyvale comparison only | [Remote reconstruction and image credits](docs/Sunnyvale-credits.md) · [Reference scene](https://superspl.at/scene/d5d397aa) |
 

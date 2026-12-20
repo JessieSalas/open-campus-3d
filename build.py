@@ -43,6 +43,9 @@ def compile_scene(site, src, out):
     from page import build
     from export import make
     name = site.lower()
+    if name == 'stanford':
+        from hoover import add_tower
+        add_tower(src)
     models = out / 'Models'
     world = out / 'Worlds' / (site + '.html')
     glb = models / (site + '.glb')

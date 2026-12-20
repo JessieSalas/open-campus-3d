@@ -230,7 +230,14 @@ function draw(){
  dirty=false
 }
 let last=0,frames=0,rate=1,edge=true
-const crewView={ground:0,scale:manifest.scale,light:manifest.light||.8,sun:manifest.sun||[.34,1,-1.17]}
+const limits=createCampusLimits(manifest,groundQuery)
+function moveCamera(delta){
+ if(!loaded)return
+ eye=limits.move(eye,plus(eye,delta))
+ ground=limits.floor(eye[0],eye[2])
+ dirty=true
+}
+const crewView={limits,ground:0,scale:manifest.scale,light:manifest.light||.8,sun:manifest.sun||[.34,1,-1.17]}
 function animate(t){
  const dt=clamp((t-last)*.001,0,.075);last=t;frames++
  if(loaded){
@@ -242,7 +249,7 @@ function animate(t){
    const {r,f}=viewdir(),down=k=>key.has(k)?1:0
    const d=plus(mul(r,down('d')-down('a')),mul(f,down('w')-down('s')))
    d[1]+=down('e')-down('q')
-   eye=plus(eye,mul(d,dt*(down('shift')?5.6:1.78)*manifest.scale));dirty=true
+   moveCamera(mul(d,dt*(down('shift')?5.6:1.78)*manifest.scale))
   }
   if(dirty||crew.active){if(needUpdate())requestOrder();draw()}
  }
@@ -287,14 +294,27 @@ $('play').onclick=()=>{play();canvas.focus()};$('hide').onclick=hide;canvas.ondb
 if(!document.fullscreenEnabled)$('fullscreen').hidden=true
 $('fullscreen').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 document.onfullscreenchange=()=>$('fullscreen').textContent=document.fullscreenElement?'Exit full screen':'Full screen'
-function slide(length){free();eye=plus(eye,mul(viewdir().f,length*manifest.scale));dirty=true}
+function slide(length){
+ free()
+ const step=clamp(length,-2,2)
+ // Telephoto viewpoints change focal length from the same observation point.
+ // Walking still uses the regular terrain controls.
+ if(!crew.active&&index<views.length&&samples[0][3]<20){
+  fov=clamp(fov*Math.exp(-.28*step),5,52)
+  dirty=true
+ }else moveCamera(mul(viewdir().f,step*manifest.scale))
+}
 canvas.addEventListener('wheel',e=>{e.preventDefault();slide(-clamp(e.deltaY,-120,120)*.005)},{passive:false})
 canvas.onpointerdown=e=>{stop();canvas.focus();canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY])}
 canvas.onpointermove=e=>{
  const x=pointers.get(e.pointerId);if(!x)return
  free()
  const next=[e.clientX,e.clientY]
- if(pointers.size===1){yaw-=(next[0]-x[0])*.0028;pitch=clamp(pitch+(next[1]-x[1])*.0028,-1.46,1.46)}
+ if(pointers.size===1){
+  const sensitivity=.0028*Math.min(1,fov/42)
+  yaw-=(next[0]-x[0])*sensitivity
+  pitch=clamp(pitch+(next[1]-x[1])*sensitivity,-1.46,1.46)
+ }
  else{const o=[...pointers.values()].find(p=>p!==x);if(o)slide((norm(sub(next,o))-norm(sub(x,o)))*.012)}
  pointers.set(e.pointerId,next);dirty=true
 }
@@ -313,7 +333,7 @@ window.onkeyup=e=>key.delete(e.key.toLowerCase());window.onblur=()=>key.clear()
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 $('robot').addEventListener('change',()=>{stop();dirty=true;visitorDrop();canvas.focus({preventScroll:true});if(crew.active&&pitch>.09){pitch=.06;dirty=true;manual=true;sync()}})
 window.onresize=resize
-window.field={go,seek,play,stop,changePath,get paths(){return itineraries.map(o=>o.name)},get path(){return active}, get status(){return {occludedFrames:crewFrames,rigLinks:visitor?.parts?.length||0,triangles:manifest.layers.reduce((a,b)=>a+b.elements/3,0),sky:!!skyTexture,index,loaded,sorting,n,visible,frames,eye,fov,forward:viewdir().f,drawn:loaded&&!dirty,sortDone,err:gl?.getError(),head,playing}},
+window.field={go,seek,play,stop,changePath,limits,get paths(){return itineraries.map(o=>o.name)},get path(){return active}, get status(){return {occludedFrames:crewFrames,rigLinks:visitor?.parts?.length||0,triangles:manifest.layers.reduce((a,b)=>a+b.elements/3,0),sky:!!skyTexture,index,loaded,sorting,n,visible,frames,eye:eye.slice(),fov,forward:viewdir().f,drawn:loaded&&!dirty,sortDone,err:gl?.getError(),head,playing}},
  setUI(show){document.body.classList.toggle('hidden',!show)},get views(){return views}}
 try{init();start().catch(fail);requestAnimationFrame(animate)}catch(e){fail(e)}
 

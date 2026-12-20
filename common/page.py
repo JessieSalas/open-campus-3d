@@ -118,7 +118,7 @@ def build(key,root,path,lights=None,base=False):
   html=(host/'studio.html').read_text()
   for label,item in labels.items():html=html.replace('__'+label+'__',item)
   def script(n):return (host/n).read_text()
-  for label,text in [('VERTEX',script('gauss.vert')),('FRAGMENT',script('gauss.frag')),('SORT',script('sort.js')),('APP',"'use strict'\n"+script('projector.js')+'\n'+script('surface.js')+'\n'+script('occlusion.js')+'\n'+script('app.js')),('MANIFEST',json.dumps(m,separators=(',',':'),ensure_ascii=False,allow_nan=False).replace('</','<\\/'))]:
+  for label,text in [('VERTEX',script('gauss.vert')),('FRAGMENT',script('gauss.frag')),('SORT',script('sort.js')),('APP',"'use strict'\n"+script('projector.js')+'\n'+script('surface.js')+'\n'+script('occlusion.js')+'\n'+script('limits.js')+'\n'+script('app.js')),('MANIFEST',json.dumps(m,separators=(',',':'),ensure_ascii=False,allow_nan=False).replace('</','<\\/'))]:
    html=html.replace('__'+label+'__',text)
   head,tail=html.split('__BLOBS__')
   with path.open('wb') as f:

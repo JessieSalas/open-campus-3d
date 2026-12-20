@@ -8,6 +8,16 @@ Visual reconstruction by Open Campus 3D contributors, December 2026. Original so
 
 The reconstruction uses crops, principal-point and lens fits, masks, registration, exposure adjustments, procedural and generated extensions, novel camera projections, mesh modeling, surface sampling, relighting and renderings. Features such as buildings, artworks, logos and people may involve separate rights. Models do not establish current construction status, public access or safe paths.
 
+## Hoover Tower skyline
+
+Open Campus 3D contributors added the tower and a seventh camera route in December 2026. The site and outer profile follow the registered 2020 Santa Clara County lidar listed below. We replaced a sparse rooftop patch and overlapping background splats with modeled surfaces, assigned inferred colours and baked directional shading. The photographs below guided the geometry and finish. No source photograph is embedded in the new tower material.
+
+- [Stanford University, Office of the University Architect](https://architectplanning.stanford.edu/hoover-tower) describes the height, octagonal upper section and pigmented stucco.
+- [ARG Conservation Services](https://www.argcs.com/project/hoover-tower/) documents the building’s cladding and roof during restoration.
+- [West face](https://commons.wikimedia.org/wiki/File:Hoover_Tower_west_face.JPG) and [view from the Main Quad](https://commons.wikimedia.org/wiki/File:Hoover_Tower_from_Main_Quad.JPG), © BrokenSphere / Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- [Top of the Hoover Tower](https://commons.wikimedia.org/wiki/File:Top_of_the_Hoover_Tower.jpg), Kevin Payravi, 2010, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- [Hoover Tower, Stanford, California 01](https://commons.wikimedia.org/wiki/File:Hoover_Tower,_Stanford,_California_01.jpg), GualdimG, 2025, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Entrance and viewing paths in this edition
 
 Open Campus 3D contributors, December 2026. The Stanford entrance revision adapts the photographs and previous model under the same ShareAlike terms. Images 40 and 52 supplied the front alignment. The oblique view 51 constrained changes to relief. Photo 46 informed the intrados. Photo 50 supplied a rectified bronze pattern and granite grain. The door mask separates visible glass from metal. A new reflection map comes from rendering the scene at the central doorway. The other doors adapt the same pattern at their respective measured spans. The wall takes its stone texture from unobscured patches in 40. The two new approaches, reconstructed surface detail, inferred widths and new casing geometry are interpretations. The exposure, alignment and historical limits of the original sources still apply. No new generated image was used in this entrance revision.

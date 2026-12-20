@@ -191,7 +191,7 @@ if(!air&&view.query&&view.check){
    const side=j*.075*dist*v*a
    const X=E[0]+rz[0]*dist+R[0]*side,Z=E[2]+rz[2]*dist+R[2]*side
    const [Y,,ok,room]=floorAt(X,Z,floor)
-   if(!ok||room<.18)continue
+   if(!ok||room<.18||!view.limits.allows(X,Z,type))continue
    const soles=screen(X,Y-.035,Z),head=screen(X,Y+height,Z)
    const inner=human?.11:.26
    let penalty=4*Math.max(0,need-room)+.35*Math.abs(Y-floor)
@@ -220,13 +220,16 @@ if(!air&&view.query&&view.check){
 }
 
 
+   const placed=view.limits.place([x,y+h,z],type)
+   x=placed[0];z=placed[2];y=view.limits.floor(x,z)
+   h=air?placed[1]-y:0
    timeAway=0;vx=vz=0;standing=true
   }
   if(!standing)spawn()
   const down=k=>!playing&&keys.has(k)?1:0
   const padX=playing?0:pad.dirs.x,padY=playing?0:pad.dirs.y
   const go=down('w')-down('s')+padY,side=down('d')-down('a')+padX,up=down('e')-down('q')+(playing?0:pad.dirs.up-pad.dirs.down)
-  const rate=scale*(human?(down('shift')?1.45:.84):air?(down('shift')?1.14:.43):(down('shift')?1.55:1.0))
+  const rate=scale*(human?(down('shift')?1.45:.84):air?(down('shift')?1.65:.72):(down('shift')?1.55:1.0))
   const size=rate/Math.max(1,hypot(go,side))
   let dx=(rz[0]*go+rx[0]*side)*size,dz=(rz[2]*go+rx[2]*side)*size
   if(dx||dz){
@@ -238,7 +241,7 @@ if(!air&&view.query&&view.check){
   }
   const ease=1-Math.exp(-dt*(air?5:10))
   vx+=(dx-vx)*ease;vz+=(dz-vz)*ease
-  const dh=clamp(h+dt*up*scale*(down('shift')?1.04:.44),0,Math.max(7*scale,E[1]-floor+3*scale))
+  const dh=clamp(h+dt*up*scale*(down('shift')?1.32:.62),0,Math.max(7*scale,E[1]-floor+3*scale))
   if(air&&Math.abs(screen(x,y+dh,z)[1])<.87)h=dh
   const next=screen(x+vx*dt,y+h+span*.5,z+vz*dt)
   const now=screen(x,y+h+span*.5,z)
@@ -246,29 +249,17 @@ if(!air&&view.query&&view.check){
   if((Math.abs(next[0])>.82&&Math.abs(next[0])>Math.abs(now[0]))||
      (Math.abs(next[1])>.83&&Math.abs(next[1])>Math.abs(now[1]))||
      (edge[1]<-.91&&edge[1]<screen(x,y+h,z)[1]))vx=vz=0
-  if(!air&&view.check&&view.query&&(vx||vz)){
-   const [cy,,on,space]=view.query(x,z,floor)
-   const fit=(a,b)=>{
-    const [g,,valid,r]=view.query(x+a*dt,z+b*dt,floor)
-    return !on||valid&&Math.abs(cy-g)<.095&&(r>=Math.min(space,human?.19:.355)-1e-4)
-   }
-   if(!fit(vx,vz)){
-    if(fit(vx,0))vz=0
-    else if(fit(0,vz))vx=0
-    else vx=vz=0
-   }
-  }
-  x+=vx*dt;z+=vz*dt
+  // Animate the travel that was actually possible, including sliding along a wall.
+  const position=view.limits.move([x,y+h,z],[x+vx*dt,y+h,z+vz*dt],type)
+  if(dt>0){vx=(position[0]-x)/dt;vz=(position[2]-z)/dt}
+  x=position[0];z=position[2];y=view.limits.floor(x,z)
+  h=air?position[1]-y:0
   if(Math.abs(now[0])>1.08||Math.abs(now[1])>1.1){
    timeAway+=dt;if(timeAway>.32)spawn()
   }else timeAway=0
   // Ground height and sun visibility sample the same static scene as the walk.
   if(view.query){
-   const [groundLevel,lit,valid]=view.query(x,z,floor)
-   const newY=valid?groundLevel:floor
-   const correction=newY-y
-   if(air)h=Math.max(0,h-correction)
-   y=newY
+   const [,lit]=view.query(x,z,floor)
    const target=(view.light??.8)*(.11+.89*lit)
    glow+=(target-glow)*(1-Math.exp(-dt*16))
    sun.light.intensity=.16+1.87*glow
